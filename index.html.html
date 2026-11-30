@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244b8f">
+<title>나의 저축 플래너</title>
+<style>
+:root{--navy:#203f78;--blue:#3568c8;--pale:#edf3ff;--ink:#202b3d;--muted:#69778d;--line:#e3e9f2;--bg:#f4f7fc;--green:#16845d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:auto;padding:22px 15px 50px}
+.hero{padding:28px;border-radius:22px;background:linear-gradient(130deg,#1e3c72,#477bd5);color:white}
+.tag{font-size:12px;letter-spacing:.08em;font-weight:800;opacity:.85}
+h1{font-size:clamp(28px,5vw,38px);margin:9px 0;line-height:1.2}
+.hero p{margin:0;color:#e7efff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 5px 18px #203f7808}
+h2{font-size:19px;margin:0 0 5px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 17px}
+.field{margin:15px 0}
+label{display:block;font-size:14px;font-weight:750;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1.5px solid #dce3ed;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:15px}
+input::placeholder{color:#a1aabc}
+input:focus,select:focus{outline:3px solid #dce8ff;border-color:var(--blue)}
+.unit{position:relative}.unit input{padding-right:48px}.unit span{position:absolute;right:13px;top:12px;color:var(--muted);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.taxcustom{display:none}.taxcustom.show{display:block}
+.notice{font-size:12px;color:#76541d;background:#fff8e9;border:1px solid #f4e3bd;border-radius:12px;padding:12px;margin-top:12px}
+.actions{display:flex;gap:9px;margin-top:18px}
+button{border:0;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:800;cursor:pointer}
+button:focus-visible{outline:3px solid #f1c65e;outline-offset:2px}
+.primary{background:var(--blue);color:#fff;flex:1}.secondary{background:#edf1f7;color:#4e5d74}
+.error{display:none;color:#b33b3b;font-size:13px;margin:10px 0 0}
+.result{display:none;margin-top:17px}.result.show{display:block}
+.goalbox{background:#f0f5ff;border:1px solid #dce7ff;border-radius:15px;padding:17px;margin-top:12px}
+.kicker{font-size:13px;color:#526b99;font-weight:750}
+.goalname{font-size:20px;font-weight:900;color:var(--navy);margin:3px 0 13px;overflow-wrap:anywhere}
+.big{font-size:clamp(28px,5vw,37px);font-weight:900;color:var(--navy);letter-spacing:-1px;margin:4px 0}
+.big small{font-size:15px;letter-spacing:0}
+.meter{height:11px;background:#dfe7f5;border-radius:99px;overflow:hidden;margin:12px 0 7px}
+.meter div{height:100%;background:linear-gradient(90deg,#477bd5,#2b9b82);width:0;border-radius:99px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:12px}.metric .name{font-size:12px;color:var(--muted)}.metric .value{font-size:18px;font-weight:850;margin-top:3px;overflow-wrap:anywhere}
+.section{margin-top:17px}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+table{width:100%;border-collapse:collapse;min-width:530px;font-size:14px}
+th,td{padding:11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f6f8fc;color:#536178;font-size:12px}th:first-child,td:first-child{text-align:left;font-weight:800}
+tr:last-child td{border-bottom:0}.best{color:var(--green);font-weight:900}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.questions li{font-size:14px;margin:7px 0}
+footer{text-align:center;color:#8994a6;font-size:12px;margin-top:22px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding:13px 11px 38px}.hero{padding:23px 19px}.card{padding:17px}.two{gap:8px}}
+@media print{body{background:#fff}.wrap{padding:0}.hero{print-color-adjust:exact}.actions{display:none}.card{box-shadow:none}.result{display:block!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+ <div class="tag">MY SAVINGS PLAN · 금융교육 디지털 체험</div>
+ <h1>나의 저축 플래너</h1>
+ <p>무엇을 위해 얼마를 모을까요? 나만의 저축 목표를 세우고 금리에 따른 이자를 비교해 보세요.</p>
+</header>
+
+<div class="grid">
+<section class="card">
+ <h2>① 나의 저축 계획 입력하기</h2>
+ <p class="sub">아래 항목을 직접 입력하거나 선택해 주세요.</p>
+ <div class="field">
+  <label for="goalName">무엇을 위해 저축하나요?</label>
+  <input id="goalName" type="text" maxlength="60" placeholder="예: 자전거 구입하기, 가족 여행 가기">
+ </div>
+ <div class="field">
+  <label for="goal">저축 목표 금액</label>
+  <div class="unit"><input id="goal" type="number" min="1" step="10000" placeholder="예: 500000"><span>원</span></div>
+ </div>
+ <div class="field">
+  <label for="monthly">매월 저축 가능 금액</label>
+  <div class="unit"><input id="monthly" type="number" min="1" step="1000" placeholder="예: 50000"><span>원</span></div>
+ </div>
+ <div class="two">
+  <div class="field">
+   <label for="months">저축 기간</label>
+   <select id="months"><option value="">기간 선택</option><option value="3">3개월</option><option value="6">6개월</option><option value="12">12개월</option><option value="18">18개월</option><option value="24">24개월</option><option value="36">36개월</option><option value="48">48개월</option><option value="60">60개월</option></select>
+  </div>
+  <div class="field">
+   <label for="rate">연 이율</label>
+   <div class="unit"><input id="rate" type="number" min="0" max="100" step="0.1" placeholder="예: 3.0"><span>%</span></div>
+  </div>
+ </div>
+ <div class="two">
+  <div class="field">
+   <label for="interest">이자 계산 방식</label>
+   <select id="interest"><option value="">방식 선택</option><option value="simple">단리</option><option value="compound">월복리</option></select>
+  </div>
+  <div class="field">
+   <label for="tax">이자 과세 조건</label>
+   <select id="tax"><option value="">과세 조건 선택</option><option value="0.154">일반과세 (15.4%)</option><option value="0.014">저율과세 예시 (1.4%)</option><option value="0">비과세 (0%)</option><option value="custom">직접 입력</option></select>
+  </div>
+ </div>
+ <div class="field taxcustom" id="taxCustom">
+  <label for="customTax">적용할 세율</label>
+  <div class="unit"><input id="customTax" type="number" min="0" max="100" step="0.1" placeholder="예: 15.4"><span>%</span></div>
+ </div>
+ <div class="notice">계산 가정: 매월 말에 같은 금액을 납입합니다. 실제 금융상품은 납입일, 이자 계산 방식, 우대금리 조건 및 세금에 따라 결과가 달라질 수 있습니다.</div>
+ <p class="error" id="error" role="alert">저축 목표, 목표 금액, 월 저축액, 기간, 금리, 이자 방식, 과세 조건을 모두 입력해 주세요.</p>
+ <div class="actions">
+  <button class="primary" id="calculate">저축 결과 계산하기</button>
+  <button class="secondary" id="reset" type="button">초기화</button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>② 계산 결과</h2>
+ <p class="sub">입력 후 ‘저축 결과 계산하기’를 누르면 결과가 표시됩니다.</p>
+ <div id="emptyState" style="padding:30px 12px;text-align:center;color:#7b8799;background:#f7f9fc;border-radius:14px">
+  <div style="font-size:34px;margin-bottom:8px">🎯</div>
+  <strong>나의 저축 목표를 입력해 보세요.</strong>
+  <div style="font-size:13px;margin-top:5px">계산 결과와 금리 비교표가 여기에 나타납니다.</div>
+ </div>
+ <div id="resultContent" class="result">
+  <div class="goalbox">
+   <div class="kicker">나의 저축 목표</div>
+   <div class="goalname" id="resultGoalName"></div>
+   <div class="kicker">세후 만기 예상 수령액</div>
+   <div class="big" id="maturity"></div>
+   <div class="meter"><div id="goalBar"></div></div>
+   <div class="kicker" id="goalRate"></div>
+   <div class="kicker" id="goalStatus" style="margin-top:5px"></div>
+  </div>
+  <div class="metrics">
+   <div class="metric"><div class="name">총 납입 원금</div><div class="value" id="principal"></div></div>
+   <div class="metric"><div class="name">세전 이자</div><div class="value" id="gross"></div></div>
+   <div class="metric"><div class="name">예상 세금</div><div class="value" id="taxAmount"></div></div>
+   <div class="metric"><div class="name">세후 이자</div><div class="value" id="net"></div></div>
+  </div>
+  <p class="note" id="explain"></p>
+ </div>
+</section>
+</div>
+
+<section class="card section" id="comparison" style="display:none">
+ <h2>③ 금리에 따른 결과 비교하기</h2>
+ <p class="sub">같은 저축 금액과 기간에 연 2%, 3%, 4% 금리를 적용한 결과입니다.</p>
+ <div class="tablewrap"><table>
+  <thead><tr><th>연 이율</th><th>총 납입 원금</th><th>세전 이자</th><th>예상 세금</th><th>세후 수령액</th></tr></thead>
+  <tbody id="compareBody"></tbody>
+ </table></div>
+ <p class="note">비교표는 선택한 단리/월복리와 과세 조건을 동일하게 적용한 교육용 예상치입니다.</p>
+</section>
+
+<section class="card section">
+ <h2>④ 나의 저축 계획 돌아보기</h2>
+ <ol class="questions" style="padding-left:21px;margin-bottom:0">
+  <li>내가 세운 저축 목표와 기간은 현실적으로 달성할 수 있을까요?</li>
+  <li>연 2%와 연 4% 상품의 세후 수령액은 얼마나 차이가 날까요?</li>
+  <li>우대금리를 받으려면 어떤 조건을 확인해야 할까요?</li>
+  <li>단리와 복리 중 어떤 방식에서 이자가 더 커졌나요?</li>
+ </ol>
+</section>
+<footer>나의 저축 플래너 · 금융교육 학습용 시뮬레이터</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
+
+function taxRate(){
+ const choice=el("tax").value;
+ if(choice==="custom") return Math.min(100,Math.max(0,Number(el("customTax").value)))/100;
+ return Number(choice);
+}
+function calc(ratePercent){
+ const monthly=Number(el("monthly").value);
+ const months=Number(el("months").value);
+ const annualRate=ratePercent/100;
+ let interest=0;
+ for(let i=0;i<months;i++){
+  const remaining=months-i-1;
+  if(el("interest").value==="simple"){
+   interest += monthly*annualRate*remaining/12;
+  }else{
+   interest += monthly*(Math.pow(1+annualRate/12,remaining)-1);
+  }
+ }
+ const principal=monthly*months;
+ const tax=Math.round(interest*taxRate());
+ return {principal,interest,tax,netInterest:interest-tax,total:principal+interest-tax};
+}
+function showError(message){
+ el("error").textContent=message;
+ el("error").style.display="block";
+}
+function calculatePlan(){
+ const name=el("goalName").value.trim();
+ const goal=Number(el("goal").value);
+ const monthly=Number(el("monthly").value);
+ const months=Number(el("months").value);
+ const rate=Number(el("rate").value);
+ const taxChoice=el("tax").value;
+ if(!name || !goal || goal<=0 || !monthly || monthly<=0 || !months || el("rate").value==="" || rate<0 || rate>100 || !el("interest").value || !taxChoice || (taxChoice==="custom" && el("customTax").value==="")){
+  showError("모든 항목을 빠짐없이 입력해 주세요. 금리는 0%도 입력할 수 있습니다.");
+  return;
+ }
+ el("error").style.display="none";
+ const result=calc(rate);
+ el("resultGoalName").textContent=name;
+ el("maturity").textContent=won(result.total);
+ el("principal").textContent=won(result.principal);
+ el("gross").textContent=won(result.interest);
+ el("taxAmount").textContent=won(result.tax);
+ el("net").textContent=won(result.netInterest);
+ const achievement=result.total/goal*100;
+ el("goalBar").style.width=Math.min(100,achievement)+"%";
+ el("goalRate").textContent="목표 달성률 "+achievement.toFixed(1)+"%";
+ el("goalStatus").textContent=achievement>=100 ? "축하해요! 예상 만기 금액이 목표 금액에 도달해요." : "목표까지 "+won(goal-result.total)+"이 더 필요해요.";
+ el("explain").textContent=months+"개월 동안 매월 "+won(monthly)+"씩 저축하고, 연 "+rate+"% 금리를 적용한 예상 결과입니다. 적용 세율: "+(taxRate()*100).toFixed(1)+"%.";
+ el("emptyState").style.display="none";
+ el("resultContent").classList.add("show");
+ const comparison=el("comparison");
+ comparison.style.display="block";
+ const tbody=el("compareBody");
+ tbody.replaceChildren();
+ const rows=[2,3,4].map(r=>({rate:r,...calc(r)}));
+ const highest=Math.max(...rows.map(r=>r.total));
+ rows.forEach(row=>{
+  const tr=document.createElement("tr");
+  [row.rate+"%",won(row.principal),won(row.interest),won(row.tax),won(row.total)].forEach((value,index)=>{
+   const td=document.createElement("td");td.textContent=value;
+   if(index===4 && row.total===highest)td.className="best";
+   tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+ });
+}
+function resetPlan(){
+ ["goalName","goal","monthly","rate","customTax"].forEach(id=>el(id).value="");
+ ["months","interest","tax"].forEach(id=>el(id).selectedIndex=0);
+ el("taxCustom").classList.remove("show");
+ el("error").style.display="none";
+ el("resultContent").classList.remove("show");
+ el("emptyState").style.display="block";
+ el("comparison").style.display="none";
+}
+el("calculate").addEventListener("click",calculatePlan);
+el("reset").addEventListener("click",resetPlan);
+el("tax").addEventListener("change",()=>{
+ el("taxCustom").classList.toggle("show",el("tax").value==="custom");
+});
+el("customTax").addEventListener("input",()=>{});
+el("goalName").addEventListener("keydown",e=>{if(e.key==="Enter")calculatePlan();});
+</script>
+</body>
+</html>
